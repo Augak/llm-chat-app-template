@@ -28,6 +28,16 @@ This repository contains a small, editable chat starter. The browser sends conve
 
 The current UI starts with a greeting and supports sending with Enter (Shift+Enter for a newline). Refreshing the page resets the client-side conversation.
 
+## Preview screenshot
+
+This genuine UI screenshot is the preview image configured in this repository's Cloudflare template metadata. It shows Cloudflare's preview deployment, not an Augak-hosted deployment.
+
+<p align="center">
+  <img src="https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/65dd8441-89d3-491d-c5a1-0a000d070700/preview" alt="Cloudflare's configured preview screenshot of the Workers AI chat template" width="100%" />
+</p>
+
+Preview image supplied via [Cloudflare's template metadata](https://github.com/Augak/llm-chat-app-template/blob/main/package.json).
+
 ## Getting started
 
 ### Requirements
