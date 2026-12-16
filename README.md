@@ -1,153 +1,106 @@
-# LLM Chat Application Template
+<p align="center">
+  <img src="assets/workers-ai-chat-banner.svg" alt="Workers AI Chat — a small Cloudflare Workers AI chat starter" width="100%" />
+</p>
 
-A simple, ready-to-deploy chat application template powered by Cloudflare Workers AI. This template provides a clean starting point for building AI chat applications with streaming responses.
+<h1 align="center">Workers AI Chat</h1>
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/llm-chat-app-template)
+<p align="center">A minimal TypeScript chat app: static browser UI, a Cloudflare Worker, and streamed responses from Workers AI.</p>
 
-<!-- dash-content-start -->
+<p align="center">
+  <a href="#how-it-works">How it works</a> · <a href="#getting-started">Get started</a> · <a href="#customization">Customize</a> · <a href="#project-structure">Project structure</a>
+</p>
 
-## Demo
+This repository contains a small, editable chat starter. The browser sends conversation messages to `POST /api/chat`; the Worker adds a default system prompt and streams the configured model response back as Server-Sent Events (SSE). Conversation history lives in the current browser session and is not persisted by the app.
 
-This template demonstrates how to build an AI-powered chat interface using Cloudflare Workers AI with streaming responses. It features:
+## At a glance
 
-- Real-time streaming of AI responses using Server-Sent Events (SSE)
-- Easy customization of models and system prompts
-- Support for AI Gateway integration
-- Clean, responsive UI that works on mobile and desktop
+- **Runtime:** Cloudflare Workers with a Workers AI binding
+- **Model configured in source:** `@cf/meta/llama-3.1-8b-instruct-fp8`
+- **Frontend:** static HTML, CSS and JavaScript in `public/`
+- **Response transport:** streaming SSE
+- **Optional integration:** AI Gateway configuration is present as commented code; it is not enabled by default
 
-## Features
+## How it works
 
-- 💬 Simple and responsive chat interface
-- ⚡ Server-Sent Events (SSE) for streaming responses
-- 🧠 Powered by Cloudflare Workers AI LLMs
-- 🛠️ Built with TypeScript and Cloudflare Workers
-- 📱 Mobile-friendly design
-- 🔄 Maintains chat history on the client
-- 🔎 Built-in Observability logging
-<!-- dash-content-end -->
+1. `public/chat.js` keeps the messages for the open page in client-side memory and posts them to `/api/chat`.
+2. `src/index.ts` routes that endpoint to `env.AI.run`, using the configured model and system prompt.
+3. The Worker returns the model stream with `text/event-stream`; the frontend parses SSE events and renders text as it arrives.
 
-## Getting Started
+The current UI starts with a greeting and supports sending with Enter (Shift+Enter for a newline). Refreshing the page resets the client-side conversation.
 
-### Prerequisites
+## Preview screenshot
 
-- [Node.js](https://nodejs.org/) (v18 or newer)
-- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
-- A Cloudflare account with Workers AI access
+This is the preview image referenced by the repository's Cloudflare template metadata. It is presented as an upstream preview, not an Augak-hosted deployment; the image is not independently verified here as a current capture of this source revision.
 
-### Installation
+<p align="center">
+  <img src="https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/65dd8441-89d3-491d-c5a1-0a000d070700/preview" alt="Preview image referenced by the Workers AI chat template metadata; not independently verified as a current capture" width="100%" />
+</p>
 
-1. Clone this repository:
+Preview image URL referenced by [Cloudflare's template metadata](https://github.com/Augak/llm-chat-app-template/blob/main/package.json).
 
-   ```bash
-   git clone https://github.com/cloudflare/templates.git
-   cd templates/llm-chat-app
-   ```
+## Getting started
 
-2. Install dependencies:
+### Requirements
 
-   ```bash
-   npm install
-   ```
+- Node.js 18 or newer
+- A Cloudflare account with Workers AI available for your account
+- Wrangler, installed through the project's dependencies
 
-3. Generate Worker type definitions:
-   ```bash
-   npm run cf-typegen
-   ```
-
-### Development
-
-Start a local development server:
+### Install and run
 
 ```bash
+git clone https://github.com/Augak/llm-chat-app-template.git
+cd llm-chat-app-template
+npm install
+npm run cf-typegen
 npm run dev
 ```
 
-This will start a local server at http://localhost:8787.
+Wrangler prints the local preview URL (the default configuration uses `http://localhost:8787`). Local Worker development still calls the configured Cloudflare Workers AI binding; check your account's current usage and pricing before repeated testing.
 
-Note: Using Workers AI accesses your Cloudflare account even during local development, which will incur usage charges.
-
-### Deployment
-
-Deploy to Cloudflare Workers:
+### Deploy
 
 ```bash
 npm run deploy
 ```
 
-### Monitor
+Review `wrangler.jsonc` and authenticate Wrangler with the Cloudflare account you intend to use before deploying. Deployment behavior and account requirements are governed by Cloudflare's current documentation.
 
-View real-time logs associated with any deployed Worker:
+## Project structure
 
-```bash
-npm wrangler tail
+```text
+public/
+  index.html      Chat UI and its styles
+  chat.js         Browser state, request handling and SSE rendering
+src/
+  index.ts        Worker routes, prompt, model and AI request
+  types.ts        Worker environment and message types
+test/             Worker tests
+wrangler.jsonc    Worker, assets and AI binding configuration
 ```
-
-## Project Structure
-
-```
-/
-├── public/             # Static assets
-│   ├── index.html      # Chat UI HTML
-│   └── chat.js         # Chat UI frontend script
-├── src/
-│   ├── index.ts        # Main Worker entry point
-│   └── types.ts        # TypeScript type definitions
-├── test/               # Test files
-├── wrangler.jsonc      # Cloudflare Worker configuration
-├── tsconfig.json       # TypeScript configuration
-└── README.md           # This documentation
-```
-
-## How It Works
-
-### Backend
-
-The backend is built with Cloudflare Workers and uses the Workers AI platform to generate responses. The main components are:
-
-1. **API Endpoint** (`/api/chat`): Accepts POST requests with chat messages and streams responses
-2. **Streaming**: Uses Server-Sent Events (SSE) for real-time streaming of AI responses
-3. **Workers AI Binding**: Connects to Cloudflare's AI service via the Workers AI binding
-
-### Frontend
-
-The frontend is a simple HTML/CSS/JavaScript application that:
-
-1. Presents a chat interface
-2. Sends user messages to the API
-3. Processes streaming responses in real-time
-4. Maintains chat history on the client side
 
 ## Customization
 
-### Changing the Model
+- **Model:** edit `MODEL_ID` in `src/index.ts`; select a model supported by your account using the [Workers AI model catalogue](https://developers.cloudflare.com/workers-ai/models/).
+- **System prompt:** edit `SYSTEM_PROMPT` in `src/index.ts`.
+- **Interface:** adjust the CSS variables near the top of `public/index.html`; the main layout and behavior are in `public/chat.js`.
+- **AI Gateway:** the source includes a commented gateway block in `src/index.ts`. To opt in, create a gateway in Cloudflare, configure its ID and options in that block, and consult the [AI Gateway docs](https://developers.cloudflare.com/ai-gateway/). It is not active in the default setup.
 
-To use a different AI model, update the `MODEL_ID` constant in `src/index.ts`. You can find available models in the [Cloudflare Workers AI documentation](https://developers.cloudflare.com/workers-ai/models/).
+## Checks and logs
 
-### Using AI Gateway
+Use the scripts declared in `package.json`:
 
-The template includes commented code for AI Gateway integration, which provides additional capabilities like rate limiting, caching, and analytics.
+```bash
+npm run check
+npm test
+```
 
-To enable AI Gateway:
+To follow logs for a deployed Worker, use Wrangler's tail command:
 
-1. [Create an AI Gateway](https://dash.cloudflare.com/?to=/:account/ai/ai-gateway) in your Cloudflare dashboard
-2. Uncomment the gateway configuration in `src/index.ts`
-3. Replace `YOUR_GATEWAY_ID` with your actual AI Gateway ID
-4. Configure other gateway options as needed:
-   - `skipCache`: Set to `true` to bypass gateway caching
-   - `cacheTtl`: Set the cache time-to-live in seconds
+```bash
+npx wrangler tail
+```
 
-Learn more about [AI Gateway](https://developers.cloudflare.com/ai-gateway/).
+## Credits and license
 
-### Modifying the System Prompt
-
-The default system prompt can be changed by updating the `SYSTEM_PROMPT` constant in `src/index.ts`.
-
-### Styling
-
-The UI styling is contained in the `<style>` section of `public/index.html`. You can modify the CSS variables at the top to quickly change the color scheme.
-
-## Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Cloudflare Workers AI Documentation](https://developers.cloudflare.com/workers-ai/)
-- [Workers AI Models](https://developers.cloudflare.com/workers-ai/models/)
+This project follows the Cloudflare Workers / Workers AI platform and keeps links to their official documentation. The current `src/index.ts` includes an `@license MIT` notice, but this repository does not contain a root `LICENSE` file. Confirm the intended repository-wide license before redistributing; this README does not add or alter licensing terms.
