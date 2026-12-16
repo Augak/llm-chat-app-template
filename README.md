@@ -30,13 +30,13 @@ The current UI starts with a greeting and supports sending with Enter (Shift+Ent
 
 ## Preview screenshot
 
-This genuine UI screenshot is the preview image configured in this repository's Cloudflare template metadata. It shows Cloudflare's preview deployment, not an Augak-hosted deployment.
+This is the preview image referenced by the repository's Cloudflare template metadata. It is presented as an upstream preview, not an Augak-hosted deployment; the image is not independently verified here as a current capture of this source revision.
 
 <p align="center">
-  <img src="https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/65dd8441-89d3-491d-c5a1-0a000d070700/preview" alt="Cloudflare's configured preview screenshot of the Workers AI chat template" width="100%" />
+  <img src="https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/65dd8441-89d3-491d-c5a1-0a000d070700/preview" alt="Preview image referenced by the Workers AI chat template metadata; not independently verified as a current capture" width="100%" />
 </p>
 
-Preview image supplied via [Cloudflare's template metadata](https://github.com/Augak/llm-chat-app-template/blob/main/package.json).
+Preview image URL referenced by [Cloudflare's template metadata](https://github.com/Augak/llm-chat-app-template/blob/main/package.json).
 
 ## Getting started
 
